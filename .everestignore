@@ -1,0 +1,6 @@
+# Development files live next to the game without being loaded by Everest.
+Source/
+dist/
+artifacts/
+scripts/
+*.zip

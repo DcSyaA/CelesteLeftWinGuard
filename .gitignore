@@ -1,0 +1,8 @@
+Source/bin/
+Source/obj/
+bin/
+artifacts/
+dist/
+*.user
+.vs/
+.idea/

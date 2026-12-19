@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <AssemblyName>CelesteLeftWinGuard</AssemblyName>
+        <RootNamespace>Celeste.Mod.CelesteLeftWinGuard</RootNamespace>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+
+        <!-- Pass -p:CelestePrefix="<Celeste install>" or set CELESTE_HOME. If this project is
+             placed at Celeste/Mods/CelesteLeftWinGuard/Source, the auto-detected path also works. -->
+        <CelestePrefix Condition="'$(CelestePrefix)' == '' And '$(CELESTE_HOME)' != ''">$(CELESTE_HOME)</CelestePrefix>
+        <CelestePrefix Condition="'$(CelestePrefix)' == '' And Exists('..\..\..\Celeste.dll')">..\..\..</CelestePrefix>
+        <CelestePrefix Condition="'$(CelestePrefix)' == ''">lib-stripped</CelestePrefix>
+    </PropertyGroup>
+
+    <!-- Disable "Copy Local" for all game references and NuGet helper packages. -->
+    <ItemDefinitionGroup>
+        <PackageReference PrivateAssets="all" ExcludeAssets="runtime" />
+        <Reference Private="false" />
+    </ItemDefinitionGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MonoMod.RuntimeDetour" Version="25.3.1" PrivateAssets="all" ExcludeAssets="runtime" />
+        <PackageReference Include="MonoMod.Patcher" Version="25.0.0-prerelease.2" />
+        <PackageReference Include="CelesteAnalyzer" Version="1.0.3.1" />
+        <PackageReference Include="CelesteMod.Publicizer" Version="1.1.2" CelesteAssembly="$(CelestePrefix)\Celeste.dll" />
+        <Reference Include="$(CelestePrefix)\MMHOOK_Celeste.dll" Private="false" />
+        <Reference Include="$(CelestePrefix)\FNA.dll" Private="false" />
+    </ItemGroup>
+
+    <Target Name="CopyFiles" AfterTargets="Build">
+        <MakeDir Directories="..\bin" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="..\bin" />
+        <Copy SourceFiles="$(TargetDir)$(AssemblyName).pdb" DestinationFolder="..\bin" Condition="Exists('$(TargetDir)$(AssemblyName).pdb')" />
+    </Target>
+
+    <PropertyGroup>
+        <PathMap>$(MSBuildProjectDirectory)=CelesteLeftWinGuard/Source/</PathMap>
+    </PropertyGroup>
+
+</Project>

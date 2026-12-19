@@ -1,0 +1,6 @@
+- Name: CelesteLeftWinGuard
+  Version: 1.0.0
+  DLL: bin/CelesteLeftWinGuard.dll
+  Dependencies:
+    - Name: EverestCore
+      Version: 1.5935.0

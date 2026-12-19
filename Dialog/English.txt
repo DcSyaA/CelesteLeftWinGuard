@@ -1,0 +1,9 @@
+MODOPTIONS_CELESTELEFTWINGUARD_TITLE=Left Win Guard
+MODOPTIONS_CELESTELEFTWINGUARD_ENABLED=Enable key blocking
+MODOPTIONS_CELESTELEFTWINGUARD_ENABLED_DESC=Master switch for this mod. Changes take effect immediately.
+MODOPTIONS_CELESTELEFTWINGUARD_BLOCKLEFTWIN=Block left Win
+MODOPTIONS_CELESTELEFTWINGUARD_BLOCKLEFTWIN_DESC=Swallow the left Windows key so it cannot open the Start menu.
+MODOPTIONS_CELESTELEFTWINGUARD_BLOCKRIGHTWIN=Block right Win
+MODOPTIONS_CELESTELEFTWINGUARD_BLOCKRIGHTWIN_DESC=Also swallow the right Windows key. Off by default.
+MODOPTIONS_CELESTELEFTWINGUARD_ONLYWHENFOREGROUND=Only when Celeste is foreground
+MODOPTIONS_CELESTELEFTWINGUARD_ONLYWHENFOREGROUND_DESC=On: the key works normally when Celeste is not the foreground window. Off: block it anywhere while Celeste is running.
