@@ -2,8 +2,6 @@
 
 一个 [Everest](https://everestapi.github.io/) 模组：**当蔚蓝（Celeste）是前台窗口时，屏蔽键盘左 Windows 键**，避免游戏中误触开始菜单。切到其他应用后左 Win 键立即恢复正常；右 Win 键默认不受影响。
 
-> 这是之前独立工具 KeyGuard 的“蔚蓝模组版”。不需要运行 `KeyGuard.exe`，把模组装进 Everest 即可；配置由 Everest 的模组设置菜单管理。
-
 ## 默认配置
 
 首次启用模组时无需任何设置，默认就是：
@@ -63,8 +61,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Install
 
 ## 限制与注意事项
 
-- **需要现代 Everest（.NET 8 / EverestCore ≥ 1.5935.0）**，即 Celeste 1.4.0.0-fna 的 Everest 安装；本模组在 Everest build 6722 上构建和测试。原版 Celeste（不经过 Everest）不会加载模组。
-- 目前只支持 **Windows**（使用 Win32 键盘钩子）。
+- **需要EverestCore ≥ 1.5935.0**，本模组在 Everest build 6722 上构建和测试。
+- 目前只支持 **Windows**。
 - `Ctrl+Alt+Del` 等由 Windows 直接处理的安全组合键无法被拦截。
 - 只能屏蔽所在的 Windows 键本身；在 Celeste 前台时，使用左 Win 的组合键（如 `Win+D`）同样会被拦截，这是完整屏蔽左 Win 的预期结果。右 Win 不受影响（除非在设置里也打开）。
 - 如果其他窗口/系统覆盖层占用了前台窗口（此时 Celeste 不是前台窗口），按照默认的“仅前台时生效”，左 Win 不会被屏蔽。
